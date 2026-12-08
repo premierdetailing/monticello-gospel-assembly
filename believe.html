@@ -168,16 +168,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('[data-rise]').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('armed');io.observe(el)}});
 }
-/* church meal date badge: once the date passes, roll to the next last Sunday of the month (Central time) */
-document.querySelectorAll('.meal[data-date]').forEach(m=>{
-  const t=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago'}).format(new Date());
-  if(m.dataset.date>=t)return;
-  const ls=(y,mo)=>{const d=new Date(Date.UTC(y,mo,0));d.setUTCDate(d.getUTCDate()-d.getUTCDay());return d};
-  let [y,mo]=t.split('-').map(Number),d=ls(y,mo);
-  if(d.toISOString().slice(0,10)<t)d=mo===12?ls(y+1,1):ls(y,mo+1);
-  m.querySelector('.cal b').textContent=d.toLocaleString('en-US',{month:'short',timeZone:'UTC'});
-  m.querySelector('.cal strong').textContent=d.getUTCDate();
-});
 </script>
 </body>
 </html>
