@@ -72,8 +72,10 @@ replace that div with:
 **Welcome note** (home page): the `<p class="note welcome">` paragraph in `index.html`.
 
 **Church meal date:** the meal card has `data-date="YYYY-MM-DD"` plus the month and day in the badge.
-The date does NOT move by itself; Pastor Clark updates it. To change it, change `data-date` and the
-badge text in **both** `index.html` and `visit.html`.
+The date moves by itself: once the date in `data-date` has passed, a small script at the bottom of
+`index.html` and `visit.html` shows the next last Sunday of the month (Central time) instead. To set a
+different date (for example a meal moved off the last Sunday), change `data-date` and the badge text in
+**both** `index.html` and `visit.html`.
 
 **Bible studies** are not posted through here. Pastor Clark posts them himself at
 https://mgalenexa.org/post with his posting key. If he asks how, tell him that.
