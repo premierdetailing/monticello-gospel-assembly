@@ -58,7 +58,7 @@ Current facts (only change these when Pastor Clark says so):
 - Phone (call or text): (913) 669-3091
 - Sunday 11:00 AM · Wednesday 7:30 PM
 - Children's class on select Sundays
-- Church meal in the dining room after service, the **last Sunday of every month**
+- Church meal in the dining room after service. Upcoming dates: Jan 31, Feb 21, Mar 14, 2027
 - Giving: Venmo @MGALENEXA
 - Pastors: David Winters (Founder), CW Beck (Former pastor), Tony Clark (Pastor)
 
@@ -71,11 +71,12 @@ replace that div with:
 
 **Welcome note** (home page): the `<p class="note welcome">` paragraph in `index.html`.
 
-**Church meal date:** the meal card has `data-date="YYYY-MM-DD"` plus the month and day in the badge.
-The date moves by itself: once the date in `data-date` has passed, a small script at the bottom of
-`index.html` and `visit.html` shows the next last Sunday of the month (Central time) instead. To set a
-different date (for example a meal moved off the last Sunday), change `data-date` and the badge text in
-**both** `index.html` and `visit.html`.
+**Church meal date:** the meal card in `index.html` and `visit.html` has `data-date` with a list of
+dates, space separated (`YYYY-MM-DD YYYY-MM-DD ...`), plus the month and day of the next one in the badge.
+A small script at the bottom of both pages shows the next date in the list that has not passed (Central
+time). After the last listed date, it falls back to the last Sunday of each month. When Pastor Clark sends
+new meal dates, replace the list and the badge text in **both** pages, and update the meal line in
+`llms.txt`.
 
 **Bible studies** are not posted through here. Pastor Clark posts them himself at
 https://mgalenexa.org/post with his posting key. If he asks how, tell him that.

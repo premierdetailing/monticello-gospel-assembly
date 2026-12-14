@@ -69,7 +69,7 @@
 <section class="lit" data-rise><div class="wrap">
   <h2 class="h2">Important dates</h2>
   <div class="together">
-    <div class="meal" data-date="2026-12-06"><div class="cal" aria-hidden="true"><b>Dec</b><strong>6</strong></div><p>Church meal in the dining room after service</p></div>
+    <div class="meal" data-date="2027-01-31 2027-02-21 2027-03-14"><div class="cal" aria-hidden="true"><b>Jan</b><strong>31</strong></div><p>Church meal in the dining room after service</p></div>
     <div class="meal" data-kids><div class="cal" aria-label="December 20"><b>Dec</b><strong>20</strong></div><p>Children’s class</p></div>
   </div>
 </div></section>
@@ -99,13 +99,15 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('[data-rise]').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('armed');io.observe(el)}});
 }
-/* church meal date badge: once the date passes, roll to the next last Sunday of the month (Central time) */
+/* church meal date badge: shows the next date in data-date (list, space separated) that has not passed (Central time);
+   after the last listed date, rolls to the last Sunday of each month */
 document.querySelectorAll('.meal[data-date]').forEach(m=>{
   const t=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago'}).format(new Date());
-  if(m.dataset.date>=t)return;
   const ls=(y,mo)=>{const d=new Date(Date.UTC(y,mo,0));d.setUTCDate(d.getUTCDate()-d.getUTCDay());return d};
-  let [y,mo]=t.split('-').map(Number),d=ls(y,mo);
-  if(d.toISOString().slice(0,10)<t)d=mo===12?ls(y+1,1):ls(y,mo+1);
+  const nx=m.dataset.date.split(/[\s,]+/).filter(x=>x>=t).sort()[0];
+  let d;
+  if(nx)d=new Date(nx+'T00:00:00Z');
+  else{let [y,mo]=t.split('-').map(Number);d=ls(y,mo);if(d.toISOString().slice(0,10)<t)d=mo===12?ls(y+1,1):ls(y,mo+1)}
   m.querySelector('.cal b').textContent=d.toLocaleString('en-US',{month:'short',timeZone:'UTC'});
   m.querySelector('.cal strong').textContent=d.getUTCDate();
 });
