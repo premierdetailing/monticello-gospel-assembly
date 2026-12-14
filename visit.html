@@ -100,16 +100,15 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
   document.querySelectorAll('[data-rise]').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('armed');io.observe(el)}});
 }
 /* church meal date badge: shows the next date in data-date (list, space separated) that has not passed (Central time);
-   after the last listed date, rolls to the last Sunday of each month */
+   after the last listed date, shows TBA until new dates are added */
 document.querySelectorAll('.meal[data-date]').forEach(m=>{
   const t=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago'}).format(new Date());
-  const ls=(y,mo)=>{const d=new Date(Date.UTC(y,mo,0));d.setUTCDate(d.getUTCDate()-d.getUTCDay());return d};
   const nx=m.dataset.date.split(/[\s,]+/).filter(x=>x>=t).sort()[0];
-  let d;
-  if(nx)d=new Date(nx+'T00:00:00Z');
-  else{let [y,mo]=t.split('-').map(Number);d=ls(y,mo);if(d.toISOString().slice(0,10)<t)d=mo===12?ls(y+1,1):ls(y,mo+1)}
-  m.querySelector('.cal b').textContent=d.toLocaleString('en-US',{month:'short',timeZone:'UTC'});
-  m.querySelector('.cal strong').textContent=d.getUTCDate();
+  const b=m.querySelector('.cal b'),st=m.querySelector('.cal strong');
+  if(!nx){b.textContent='';st.textContent='TBA';st.style.fontSize='26px';return}
+  const d=new Date(nx+'T00:00:00Z');
+  b.textContent=d.toLocaleString('en-US',{month:'short',timeZone:'UTC'});
+  st.textContent=d.getUTCDate();
 });
 </script>
 </body>

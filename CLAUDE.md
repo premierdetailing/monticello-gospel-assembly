@@ -74,7 +74,7 @@ replace that div with:
 **Church meal date:** the meal card in `index.html` and `visit.html` has `data-date` with a list of
 dates, space separated (`YYYY-MM-DD YYYY-MM-DD ...`), plus the month and day of the next one in the badge.
 A small script at the bottom of both pages shows the next date in the list that has not passed (Central
-time). After the last listed date, it falls back to the last Sunday of each month. When Pastor Clark sends
+time). After the last listed date has passed, the badge shows TBA until new dates are added. When Pastor Clark sends
 new meal dates, replace the list and the badge text in **both** pages, and update the meal line in
 `llms.txt`.
 
