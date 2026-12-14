@@ -78,6 +78,10 @@ time). After the last listed date has passed, the badge shows TBA until new date
 new meal dates, replace the list and the badge text in **both** pages, and update the meal line in
 `llms.txt`.
 
+**Children's class date:** works the same way as the meal date. Its card (`data-kids`) in `index.html`
+and `visit.html` has a `data-date` list; it shows the next date that has not passed, then TBA. When Pastor
+Clark sends new class dates, replace the list, the badge text and the `aria-label` in **both** pages.
+
 **Bible studies** are not posted through here. Pastor Clark posts them himself at
 https://mgalenexa.org/post with his posting key. If he asks how, tell him that.
 

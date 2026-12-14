@@ -70,7 +70,7 @@
   <h2 class="h2">Important dates</h2>
   <div class="together">
     <div class="meal" data-date="2027-01-31 2027-02-21 2027-03-14"><div class="cal" aria-hidden="true"><b>Jan</b><strong>31</strong></div><p>Church meal in the dining room after service</p></div>
-    <div class="meal" data-kids><div class="cal" aria-label="December 20"><b>Dec</b><strong>20</strong></div><p>Children’s class</p></div>
+    <div class="meal" data-kids data-date="2026-12-20"><div class="cal" aria-label="December 20"><b>Dec</b><strong>20</strong></div><p>Children’s class</p></div>
   </div>
 </div></section>
 
@@ -99,14 +99,16 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('[data-rise]').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('armed');io.observe(el)}});
 }
-/* church meal date badge: shows the next date in data-date (list, space separated) that has not passed (Central time);
+/* church meal + children's class date badges: show the next date in data-date (list, space separated) that has not passed (Central time);
    after the last listed date, shows TBA until new dates are added */
 document.querySelectorAll('.meal[data-date]').forEach(m=>{
   const t=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago'}).format(new Date());
   const nx=m.dataset.date.split(/[\s,]+/).filter(x=>x>=t).sort()[0];
   const b=m.querySelector('.cal b'),st=m.querySelector('.cal strong');
-  if(!nx){b.textContent='';st.textContent='TBA';st.style.fontSize='26px';return}
+  const c=m.querySelector('.cal');
+  if(!nx){b.textContent='';st.textContent='TBA';st.style.fontSize='26px';if(c.hasAttribute('aria-label'))c.setAttribute('aria-label','To be announced');return}
   const d=new Date(nx+'T00:00:00Z');
+  if(c.hasAttribute('aria-label'))c.setAttribute('aria-label',d.toLocaleString('en-US',{month:'long',day:'numeric',timeZone:'UTC'}));
   b.textContent=d.toLocaleString('en-US',{month:'short',timeZone:'UTC'});
   st.textContent=d.getUTCDate();
 });
